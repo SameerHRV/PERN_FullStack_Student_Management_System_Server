@@ -1,6 +1,7 @@
-import express, { Application, Request, Response } from "express";
-import subjectsRouter from "./routers/subjects.router";
 import cors from "cors";
+import express, { Application, Request, Response } from "express";
+import securityMiddleware from "./middleware/security";
+import subjectsRouter from "./routers/subjects.router";
 
 const app: Application = express();
 const port = 3000;
@@ -12,6 +13,9 @@ app.use(
     methods: ["GET", "POST", "PUT", "DELETE"],
   }),
 );
+
+app.use(express.json());
+app.use(securityMiddleware);
 
 app.use("/api/subjects", subjectsRouter);
 
