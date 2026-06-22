@@ -1,5 +1,7 @@
+import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express, { Application, Request, Response } from "express";
+import { auth } from "./lib/auth";
 import securityMiddleware from "./middleware/security";
 import subjectsRouter from "./routers/subjects.router";
 
@@ -13,6 +15,8 @@ app.use(
     methods: ["GET", "POST", "PUT", "DELETE"],
   }),
 );
+
+app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 app.use(securityMiddleware);
