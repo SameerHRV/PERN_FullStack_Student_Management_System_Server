@@ -4,9 +4,9 @@ AgentAPI().config();
 import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express, { Application, Request, Response } from "express";
-import { auth } from "./lib/auth";
-import securityMiddleware from "./middleware/security";
-import subjectsRouter from "./routers/subjects.router";
+import { auth } from "./lib/auth.js";
+import securityMiddleware from "./middleware/security.js";
+import subjectsRouter from "./routers/subjects.router.js";
 
 const app: Application = express();
 const port = 3000;
