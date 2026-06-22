@@ -8,6 +8,13 @@
       "when": 1782119001111,
       "tag": "0000_majestic_khan",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1782139261029,
+      "tag": "0001_empty_speed",
+      "breakpoints": true
     }
   ]
 }
