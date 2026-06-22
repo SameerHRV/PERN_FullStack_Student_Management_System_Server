@@ -1,3 +1,6 @@
+import AgentAPI from "apminsight";
+AgentAPI().config();
+
 import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express, { Application, Request, Response } from "express";
